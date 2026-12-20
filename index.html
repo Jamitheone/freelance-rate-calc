@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Freelance Rate Calculator</title>
+<meta name="description" content="Free offline freelance hourly rate calculator: work back from your income goal, expenses, tax, time off, and billable hours to the rate you must charge. No account, works offline.">
+<style>
+  :root{--bg:#0b0e12;--panel:#141922;--ink:#e9eef6;--dim:#8d98ad;--line:#1e2633;--acc:#a78bfa;--grn:#34d399}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 18px 40px}
+  h1{margin:0;font-size:25px;font-weight:800;letter-spacing:.01em}
+  .sub{margin:6px 0 20px;color:var(--dim);font-size:15px;max-width:60ch}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-size:13px;color:var(--dim);margin-bottom:5px}
+  .ig{position:relative}
+  .ig .pre,.ig .suf{position:absolute;top:50%;transform:translateY(-50%);color:var(--dim);font-size:15px}
+  .ig .pre{left:12px}.ig .suf{right:12px}
+  input{width:100%;background:#0b0f15;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+  input.has-pre{padding-left:26px}input.has-suf{padding-right:40px}
+  input:focus{outline:none;border-color:var(--acc)}
+  .hero{text-align:center;padding:22px 16px}
+  .hero .k{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+  .hero .v{font-size:46px;font-weight:800;color:var(--acc);line-height:1.1;margin-top:6px}
+  .hero .v span{font-size:20px;color:var(--dim)}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+  @media(max-width:520px){.row3{grid-template-columns:1fr}}
+  .stat{background:var(--panel);padding:14px}
+  .stat .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+  .stat .v{font-size:20px;font-weight:700;margin-top:3px}
+  #promo{margin:16px 0 0}
+  #promo a{display:block;background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:13px 15px;color:var(--ink);text-decoration:none;font-size:15px}
+  .more{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  .more .k{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+  .more .links{display:flex;flex-wrap:wrap;gap:8px}
+  .more a{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--ink);text-decoration:none;font-size:14px}
+  .more a:hover{border-color:var(--acc)}
+  footer{color:var(--dim);font-size:12.5px;margin-top:20px;line-height:1.6}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b0e12"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<body>
+<div class="wrap">
+  <h1>Freelance Rate Calculator</h1>
+  <p class="sub">Work back from the life you want to the rate you must charge. Factors in business expenses, taxes, the weeks you actually take off, and the share of your hours that are truly billable. Runs on your device. No account. Works offline.</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="goal">Take-home income goal / yr</label><div class="ig"><span class="pre">$</span><input id="goal" class="has-pre" type="number" inputmode="decimal" value="80000"></div></div>
+      <div><label for="exp">Business expenses / yr</label><div class="ig"><span class="pre">$</span><input id="exp" class="has-pre" type="number" inputmode="decimal" value="10000"></div></div>
+      <div><label for="tax">Effective tax rate</label><div class="ig"><input id="tax" class="has-suf" type="number" inputmode="decimal" step="0.5" value="25"><span class="suf">%</span></div></div>
+      <div><label for="weeksoff">Weeks off / yr</label><div class="ig"><input id="weeksoff" type="number" inputmode="numeric" value="4"></div></div>
+      <div><label for="hours">Hours worked / week</label><div class="ig"><input id="hours" type="number" inputmode="numeric" value="40"></div></div>
+      <div><label for="billable">Billable share of hours</label><div class="ig"><input id="billable" class="has-suf" type="number" inputmode="numeric" value="60"><span class="suf">%</span></div></div>
+    </div>
+  </div>
+
+  <div class="card hero">
+    <div class="k">You should charge</div>
+    <div class="v" id="o-hr">$0<span>/hr</span></div>
+    <div class="row3">
+      <div class="stat"><div class="k">Day rate (8h)</div><div class="v" id="o-day">$0</div></div>
+      <div class="stat"><div class="k">Revenue needed / yr</div><div class="v" id="o-gross">$0</div></div>
+      <div class="stat"><div class="k">Billable hours / yr</div><div class="v" id="o-bh">0</div></div>
+    </div>
+  </div>
+
+  <div id="promo"></div>
+
+  <div class="more">
+    <div class="k">More free calculators</div>
+    <div class="links">
+      <a href="https://jamitheone.github.io/mortgage-calc/">Mortgage</a>
+      <a href="https://jamitheone.github.io/compound-interest-calc/">Compound Interest</a>
+      <a href="https://jamitheone.github.io/auto-loan-calc/">Auto Loan</a>
+    </div>
+  </div>
+
+  <footer>
+    Billable share matters: admin, sales, and downtime are not billable, so charging as if every hour sells will leave you short. Estimate only, not financial or tax advice.
+    <br>Free &amp; open source. Add to your home screen to install.
+  </footer>
+</div>
+
+<script src="engine.js"></script>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = "freelance.v1";
+  var usd = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+  var ids = ["goal", "exp", "tax", "weeksoff", "hours", "billable"];
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
+
+  // MONETIZE: set url (and label) to a real affiliate/offer link to activate the promo slot.
+  // Empty = renders nothing. One-flag activation; no fabricated/dead link shipped.
+  var AFFILIATE = { url: "", label: "" };
+  (function promo() {
+    if (AFFILIATE.url) {
+      var a = document.createElement("a");
+      a.href = AFFILIATE.url; a.textContent = AFFILIATE.label || "Recommended tool";
+      a.rel = "sponsored noopener"; a.target = "_blank";
+      $("promo").appendChild(a);
+    }
+  })();
+
+  function render() {
+    var r = ENGINE.rate(num("goal"), num("exp"), num("tax"), num("weeksoff"), num("hours"), num("billable"));
+    $("o-hr").innerHTML = usd(r.hourly) + "<span>/hr</span>";
+    $("o-day").textContent = usd(r.daily);
+    $("o-gross").textContent = usd(r.gross);
+    $("o-bh").textContent = r.billableHours.toLocaleString("en-US");
+    try { localStorage.setItem(KEY, JSON.stringify(ids.map(function (i) { return $(i).value; }))); } catch (e) {}
+  }
+
+  (function restore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s && s.length === ids.length) ids.forEach(function (i, k) { $(i).value = s[k]; });
+    } catch (e) {}
+  })();
+  ids.forEach(function (i) { $(i).addEventListener("input", render); });
+  render();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script></body>
+</html>
